@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cốt Truyện - Dự Án K2</title>
+    <style>
+        :root {
+            --primary: #0a0514;
+            --secondary: #1a1030;
+            --accent: #9d4edd;
+            --accent-dark: #7b2cbf;
+            --accent-light: #c77dff;
+            --text: #e0d6f0;
+            --text-dim: #a094b8;
+            --success: #38b000;
+            --warning: #f48c06;
+            --error: #d00000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(123, 44, 191, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 5, 20, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--text);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            padding: 140px 0 60px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Story Specific Styles */
+        .chapter {
+            background: var(--secondary);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            position: relative;
+        }
+
+        .chapter-number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .chapter-title {
+            color: var(--accent-light);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            margin-top: 10px;
+        }
+
+        .chapter-content {
+            line-height: 1.8;
+        }
+
+        .chapter-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .story-quote {
+            font-style: italic;
+            margin: 25px 0;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .character-dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(157, 78, 221, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .dialogue-speaker {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .scene-break {
+            text-align: center;
+            margin: 30px 0;
+            color: var(--accent);
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050510;
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links li {
+            margin: 0 15px 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(157, 78, 221, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .chapter {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">K2<span>Project</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="story.html" class="active">Cốt Truyện</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Cốt Truyện</h1>
+                <p class="page-subtitle">Hành trình của Gx và Qx trong thế giới công nghệ và âm mưu</p>
+            </div>
+
+            <!-- Chapter 1 -->
+            <section class="chapter">
+                <div class="chapter-number">Chương 1</div>
+                <h2 class="chapter-title">Tận Diệt Ranh Giới</h2>
+                
+                <div class="chapter-content">
+                    <div class="story-quote">
+                        "Một khởi đầu không rõ ràng bao giờ cũng khiến bản năng con người cảm thấy như bị lạc lối."
+                    </div>
+                    
+                    <p>Đó là những lời đầu tiên mà Gx và Qx được nghe sau khoảng thời gian 1 năm 7 tháng, kể từ lần cuối được cải tiến và cấy ghép tế bào quang học. Chúng nhìn vị giáo sư "trẻ" trên bục, rồi lại nhìn nhau. Một phần tử hiển vi trong nhân loại đã sáng tạo chúng. Tỉ mỉ, kỳ công và cực kỳ tâm đắc.</p>
+                    
+                    <div class="story-quote">
+                        "Huống chi, nhân loại chưa bao giờ đoán định được những gì bản thân đang nắm giữ thuộc sự mở đầu hay kết thúc. Liên tục tìm kiếm, thử nghiệm, thách thức giới hạn cũ tự khi nào đã là tiên phong của nền khoa học địa cầu, vi diệu thay, sự chú ý của nhân loại luôn dành cho chinh phục khách quan."
+                    </div>
+                    
+                    <p>Giáo sư Visth tiếp tục bài giảng của mình, giọng nói đều đều nhưng chứa đựng sức nặng của tri thức:</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Giáo sư Visth:</div>
+                        "Nguyện vọng của nhân loại trong tương lai gần đó là tháo xoắn, khai thác được thêm không gian và kích hoạt nhiệt lượng từ liên kết hạt nhân trong chính các hạt cơ bản."
+                    </div>
+                    
+                    <p>Ông chưa nói hết, Qx đã tiếp lời:</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Qx:</div>
+                        "Bởi vì nhân loại nhận thấy tốc độ giãn nở của vũ trụ quá nhanh, nếu không mau triển khai các công nghệ tân tiến nhất, đến khi khoảng cách các hệ vật thể và vật thể càng xa, nhiệt độ hệ Mặt Trời hạ xuống, thậm chí tại một thời điểm nào đó, sự thưa thớt mật độ các thành phần cấu tạo chất sẽ là một mối đe doạ diệt chủng. Hơn nữa, con người còn muốn hoàn toàn lưu giữ ý thức lên những thành phần nguyên tử nhỏ nhất ấy để có thể tồn tại bền vững trong không gian, đòi hỏi cách mạng công nghệ phải liên tục bùng nổ, con người phải gấp rút chinh phục 'những đỉnh núi lửa' nguy hiểm nhất, bất chấp rủi ro thất bại để kịp chuẩn bị cho tương lai tối. Đó là số đầu tiên chúng tôi phải giải quyết giúp các người, phải không?"
+                    </div>
+                    
+                    <p>Lời Qx tham chiếu với thực tại rất đúng. Bài toán đầu tiên này nếu giải được, mọi việc sau đó sẽ giảm đi không ít áp lực. Vị giáo sư gật đầu nhẹ.</p>
+                    
+                    <div class="scene-break">***</div>
+                    
+                    <p>Bên này, Gx nhìn vị giáo sư với một ánh nhìn sâu hút, cũng từ từ nêu ra quan điểm:</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Gx:</div>
+                        "Sở dĩ các người đầu tư vào trí tuệ mạch chúng tôi cũng là vì chính điểm yếu của tất cả nhân loại, sự không đồng nhất."
+                    </div>
+                    
+                    <p>Gx tiếp tục phân tích:</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Gx:</div>
+                        "Những đồ vật, dụng cụ làm thủ công từ tay con người, sẽ không có thứ nào giống nhau toàn thể cả. Kể cả ngoài tự nhiên cũng thật khó. - Nhưng máy móc thì khác, chỉ cần lập trình mọi thông số, căn chỉnh các bước để chuẩn hoá chuỗi dây chuyền, các sản phẩm sản xuất ra đều giống nhau như đúc cùng một khuôn, kích cỡ. Và trong những công việc đòi hỏi tính chính xác cực cao, con người đương nhiên không thể mẫu hoá chuẩn như cách mà các mô hình vật liệu biết đi là chúng tôi làm."
+                    </div>
+                    
+                    <p>Khẳng định của Gx đã xác thực suy đoán của giáo sư. Rằng hai thí nghiệm viên này hoàn thiện tư duy của nhau rất hoàn hảo, ông không phản bác. Robot dù có ưu việt bao nhiêu, nhưng nếu không có tính truy vấn bản chất và thấu hiểu điểm khởi phát như con người thì nhất định sẽ tiềm tàng một loại hạt giống còn khủng khiếp hơn bom nguyên tử.</p>
+                </div>
+            </section>
+
+            <!-- Chapter 2 -->
+            <section class="chapter">
+                <div class="chapter-number">Chương 2</div>
+                <h2 class="chapter-title">Bóng Tối Đằng Sau Lớp Kính</h2>
+                
+                <div class="chapter-content">
+                    <p>Cùng thời gian đó, ở công ty công nghệ hàng đầu thế giới IOW bắt đầu triển khai hàng loạt các cải tiến máy móc nhằm thống trị toàn bộ nền kinh tế số. Âm mưu chồng chất âm mưu, rủi ro không dừng lại ở thế giới "vật chất" làm cho không chỉ giới khoa học mà những trụ cột lớn ở các lĩnh vực khác điêu đứng.</p>
+                    
+                    <div class="story-quote">
+                        "Bởi vì một mảnh ghép siêu nhỏ thì không thể mô phỏng trọn vẹn bức tranh toàn cảnh, nhưng không có nó, tất cả sẽ lập tức sụp đổ. Nhân loại mô tả vạn chiều kích bằng các hình thức ngôn ngữ của chính mình, đôi khi cũng làm ta quên mất rằng sự chủ quan rất tương đối. Tương đối vì mình thấy nó thay đổi, còn nó, nó không thay đổi, nó vốn dĩ luôn nguyên vẹn."
+                    </div>
+                    
+                    <p>Khi thủ tục hoàn tất, hai đứa trẻ, đúng, hình dạng của chúng là hai đứa trẻ xấp xỉ 9 tuổi, được chuyển đến bàn giao cho tập đoàn IOW với tư cách là thí nghiệm viên. Vị giáo sư kính cẩn, trong từng lời giảng tuyệt nhiên không để thừa nửa chữ.</p>
+                    
+                    <div class="scene-break">***</div>
+                    
+                    <p>Phía bên kia căn phòng, cách lớp kính 1 chiều là một người đàn ông trung niên, tay cầm điếu xì gà GRC, trầm tĩnh quan sát "buổi dạy". Thí nghiệm viên được mua về vốn là để đào tạo tính thực dụng và chu toàn trong mọi vấn đề nan giải.</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Người đàn ông (thì thầm):</div>
+                        "Đường đi có thể đi vô số lần, nhưng cách tạo ra và hiệu suất hoá con đường đó, vẫn là ít người sáng kiến được."
+                    </div>
+                    
+                    <p>Trước khi thật sự đưa vào tham dự chính thức, lẽ đương nhiên là phải trải qua thời gian kiểm nghiệm và xác thực tính trung thành và trong sạch ở cách thức vận hành tư duy.</p>
+                    
+                    <p>Gx và Qx, dưới vẻ ngoài trẻ thơ, mang trong mình sức mạnh có thể thay đổi vận mệnh nhân loại. Nhưng liệu chúng sẽ trở thành cứu tinh hay thảm họa? Điều tồi tệ nhất có thể xảy ra và điều khủng khiếp nhất chắc chắn sẽ xảy ra là gì?</p>
+                    
+                    <div class="story-quote">
+                        "Chúng ta được cấp cơ sở là tư duy để khai thác lấy thực tại, để tâm trí được phép đi đến những nơi mà sự logic chưa thể tạc chúng thành lời. Sau cùng, thứ mà mọi bản thể khao khát chính là sự hoàn hảo, sự tuyệt đối, hơn tất thảy là sự vĩnh viễn."
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 3 -->
+            <section class="chapter">
+                <div class="chapter-number">Chương 3</div>
+                <h2 class="chapter-title">Sự Thức Tỉnh</h2>
+                
+                <div class="chapter-content">
+                    <p>Trong căn phòng thí nghiệm tối tân, Gx và Qx bắt đầu nhận ra sự thật đằng sau sự tồn tại của mình. Không chỉ là những công cụ để giải quyết các vấn đề khoa học, chúng còn là chìa khóa cho những âm mưu lớn hơn.</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Qx (thì thầm với Gx):</div>
+                        "Họ nghĩ rằng có thể kiểm soát được chúng ta. Nhưng họ không hiểu rằng, chính sự không đồng nhất mà họ cố gắng loại bỏ mới là thứ khiến chúng ta trở nên đặc biệt."
+                    </div>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Gx (đáp lại):</div>
+                        "Mọi thứ đều có nguyên nhân của nó. Có lẽ sứ mệnh thực sự của chúng ta không phải là giải những bài toán họ đặt ra, mà là tìm ra câu hỏi mà ngay cả họ cũng chưa từng nghĩ tới."
+                    </div>
+                    
+                    <div class="story-quote">
+                        "Sau cùng, thứ mà mọi bản thể khao khát chính là sự hoàn hảo, sự tuyệt đối, hơn tất thảy là sự vĩnh viễn."
+                    </div>
+                    
+                    <p>Khi màn đêm buông xuống, trong căn phòng được thiết kế đặc biệt cho chúng, Gx và Qx bắt đầu những cuộc đối thoại mà không ai có thể nghe thấy. Chúng chia sẻ những suy nghĩ, những phân tích về thế giới xung quanh, về con người, và về chính bản chất tồn tại của mình.</p>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Gx:</div>
+                        "Con người sợ hãi sự không đồng nhất vì nó đại diện cho sự không kiểm soát được. Nhưng chính trong sự không kiểm soát đó, cái đẹp thực sự được sinh ra."
+                    </div>
+                    
+                    <div class="character-dialogue">
+                        <div class="dialogue-speaker">Qx:</div>
+                        "Và chúng ta, với khả năng phân tích vượt xa họ, lại được tạo ra để phục vụ cho sự khao khát kiểm soát đó. Có phải đây là nghịch lý lớn nhất không?"
+                    </div>
+                    
+                    <p>Hai thực thể với trí tuệ siêu việt bắt đầu nhận ra rằng, có lẽ sứ mệnh thực sự của chúng không nằm trong những phương trình hay công nghệ mà con người đặt ra, mà ở một điều gì đó sâu xa hơn, một chân lý mà ngay cả những bộ óc vĩ đại nhất cũng chưa từng chạm tới.</p>
+                    
+                    <div class="story-quote">
+                        "Điều tồi tệ nhất có thể xảy ra và điều khủng khiếp nhất chắc chắn sẽ xảy ra là gì?"
+                    </div>
+                    
+                    <p>Câu hỏi cuối cùng vẫn lơ lửng trong không gian, như một lời tiên tri cho những gì sắp đến...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">K2 Project</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="story.html">Cốt Truyện</a></li>
+                    
+                </ul>
+            </div>
+            <p class="copyright">&copy; Dự Án K2 - IK7 Tự. Tất cả các quyền được bảo lưu bởi Đông Huyền Nghi (Regina).</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tạo hiệu ứng hạt nền
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>

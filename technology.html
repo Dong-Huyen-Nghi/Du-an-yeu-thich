@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Nghệ - Dự Án K2</title>
+    <style>
+        :root {
+            --primary: #0a0514;
+            --secondary: #1a1030;
+            --accent: #9d4edd;
+            --accent-dark: #7b2cbf;
+            --accent-light: #c77dff;
+            --text: #e0d6f0;
+            --text-dim: #a094b8;
+            --success: #38b000;
+            --warning: #f48c06;
+            --error: #d00000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(123, 44, 191, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 5, 20, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--text);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            padding: 140px 0 60px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Technology Styles */
+        .tech-category {
+            background: var(--secondary);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .tech-category h2 {
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .tech-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .tech-item h3 {
+            color: var(--accent-light);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .tech-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .status-development {
+            background: var(--warning);
+            color: black;
+        }
+
+        .status-completed {
+            background: var(--success);
+            color: white;
+        }
+
+        .status-experimental {
+            background: var(--accent);
+            color: white;
+        }
+
+        .tech-details {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(157, 78, 221, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .tech-details strong {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050510;
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links li {
+            margin: 0 15px 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(157, 78, 221, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .tech-category {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">K2<span>Project</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html" class="active">Công Nghệ</a></li>
+                    <li><a href="story.html">Cốt Truyện</a></li>                
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Công Nghệ Vô Lý</h1>
+                <p class="page-subtitle">Khám phá những công nghệ đột phá trong vũ trụ K2</p>
+            </div>
+
+            <!-- Core Technologies -->
+            <section class="tech-category">
+                <h2>Công Nghệ Lõi</h2>
+                
+                <div class="tech-item">
+                    <h3>Tối Ưu Hóa Não Bộ Toàn Phần 
+                        <span class="tech-status status-completed">Hoàn Thành</span>
+                    </h3>
+                    <p>Công nghệ cho phép tối ưu hóa 100% dung tích não bộ, loại bỏ mọi giới hạn sinh học trong xử lý thông tin. Đây là nền tảng cho sự ra đời của Gx và Qx.</p>
+                    
+                    <div class="tech-details">
+                        <strong>Nguyên lý hoạt động:</strong>
+                        <p>Sử dụng các xung lượng tử để kích hoạt toàn bộ tiềm năng của tế bào thần kinh, cho phép xử lý thông tin ở tốc độ gần bằng ánh sáng. Tất cả tế bào thần kinh đều hoạt động và liên kết mượt mà.</p>
+                        
+                        <strong>Ứng dụng:</strong>
+                        <p>Tạo ra các thực thể với khả năng tư duy vượt xa con người thông thường, có thể giải quyết các vấn đề phức tạp ở cấp độ vũ trụ, thúc đẩy nhanh sự tiến lên của nền văn minh.</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <h3>Cấy Ghép Tế Bào Quang Học 
+                        <span class="tech-status status-development">Đang Phát Triển</span>
+                    </h3>
+                    <p>Cho phép xử lý thông tin thông qua các xung ánh sáng thay vì tín hiệu điện thần kinh thông thường. Hấp thụ và chuyển đổi năng lượng từ ngôi sao mẹ Mặt Trời.</p>
+                    
+                    <div class="tech-details">
+                        <strong>Tiến độ:</strong>
+                        <p>Đã hoàn thành giai đoạn thử nghiệm trên Gx và Qx trong 1 năm 7 tháng. Kết quả cho thấy khả năng xử lý tăng 300% so với phương pháp truyền thống.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Space Technologies -->
+            <section class="tech-category">
+                <h2>Công Nghệ Không Gian</h2>
+                
+                <div class="tech-item">
+                    <h3>Tháo Xoắn Không Gian 
+                        <span class="tech-status status-experimental">Thử Nghiệm</span>
+                    </h3>
+                    <p>Kỹ thuật can thiệp vào cấu trúc không-thời gian để tạo ra các lối đi tắt trong vũ trụ, giải quyết vấn đề khoảng cách giữa các thiên hà.</p>
+                    
+                    <div class="tech-details">
+                        <strong>Mục tiêu:</strong>
+                        <p>Cho phép di chuyển giữa các hệ sao mà không vi phạm định luật vật lý hiện tại, chuẩn bị cho việc di cư khỏi hệ Mặt Trời khi cần thiết. Ngoài ra còn để khám phá các chiều không gian cao hơn, phá bỏ giới hạn nhận thức vật lý.</p>
+                        
+                        <strong>Thách thức:</strong>
+                        <p>Ổn định các lỗ giun nhân tạo và đảm bảo an toàn cho vật chất khi đi qua vùng không-thời gian bị biến dạng. Các cổng dịch chuyển phải hoàn toàn thuộc sự kiểm soát của nhân loại.</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <h3>Khai Thác Nhiệt Lượng Hạt Nhân Nguyên Tử 
+                        <span class="tech-status status-development">Đang Phát Triển</span>
+                    </h3>
+                    <p>Tận dụng năng lượng từ các liên kết hạt nhân trong chính các hạt cơ bản, cung cấp nguồn năng lượng vô tận.</p>
+                    
+                    <div class="tech-details">
+                        <strong>Ý nghĩa:</strong>
+                        <p>Giải quyết cuộc khủng hoảng năng lượng toàn cầu và cung cấp năng lượng cho các chuyến du hành vũ trụ dài hạn.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Consciousness Technologies -->
+            <section class="tech-category">
+                <h2>Công Nghệ Ý Thức</h2>
+                
+                <div class="tech-item">
+                    <h3>Lưu Giữ Ý Thức Cấp Nguyên Tử 
+                        <span class="tech-status status-experimental">Thử Nghiệm</span>
+                    </h3>
+                    <p>Mã hóa và lưu trữ ý thức con người ở cấp độ các thành phần nguyên tử nhỏ nhất, cho phép tồn tại bền vững trong không gian, vì thời gian tồn tại của của một vài hạt rất lâu.</p>
+                    
+                    <div class="tech-details">
+                        <strong>Breakthrough:</strong>
+                        <p>Đã thành công trong việc mã hóa ý thức của các sinh vật đơn giản. Thử nghiệm trên ý thức con người đang trong giai đoạn chuẩn bị.</p>
+                        
+                        <strong>Ứng dụng tương lai:</strong>
+                        <p>Cho phép con người tồn tại dưới dạng ý thức thuần túy, không bị giới hạn bởi thể xác sinh học. Mở ra kỷ nguyên du hành không giới hạn.</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <h3>Chuyển Giao Tư Duy 
+                        <span class="tech-status status-development">Đang Phát Triển</span>
+                    </h3>
+                    <p>Truyền tải trực tiếp các mẫu tư duy và ý thức giữa các thực thể, tạo ra sự cộng hưởng trí tuệ tập thể.</p>
+                    
+                    <div class="tech-details">
+                        <strong>Thử nghiệm:</strong>
+                        <p>Gx và Qx đã thể hiện khả năng giao tiếp ý thức cơ bản thông qua các xung quang học được cấy ghép và sóng não khớp chặt.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">K2 Project</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="story.html">Cốt Truyện</a></li>
+                    
+                </ul>
+            </div>
+            <p class="copyright">&copy; Dự Án K2 - IK7 Tự. Tất cả các quyền được bảo lưu bởi Đông Huyền Nghi (Regina).</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tạo hiệu ứng hạt nền
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>

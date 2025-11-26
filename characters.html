@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhân Vật - Dự Án K2</title>
+    <style>
+        :root {
+            --primary: #0a0514;
+            --secondary: #1a1030;
+            --accent: #9d4edd;
+            --accent-dark: #7b2cbf;
+            --accent-light: #c77dff;
+            --text: #e0d6f0;
+            --text-dim: #a094b8;
+            --success: #38b000;
+            --warning: #f48c06;
+            --error: #d00000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(123, 44, 191, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 5, 20, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--text);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            padding: 140px 0 60px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Character Detail Styles */
+        .character-detail {
+            background: var(--secondary);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .character-detail h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .character-traits {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .character-traits li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .character-traits li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .quote {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050510;
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links li {
+            margin: 0 15px 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(157, 78, 221, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .character-detail {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">K2<span>Project</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html" class="active">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="story.html">Cốt Truyện</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Nhân Vật Chính</h1>
+                <p class="page-subtitle">Khám phá chi tiết về Gx, Qx và các nhân vật trong vũ trụ K2</p>
+            </div>
+
+            <!-- Qx Character Detail -->
+            <section class="character-detail">
+                <h2>Qx</h2>
+                
+                <div class="character-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Phân Tích Chiến Lược</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Tốc Độ Xử Lý</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Dự Báo Tương Lai</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">88%</div>
+                        <div class="stat-label">Giao Tiếp</div>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    "Đó là số đầu tiên chúng tôi phải giải quyết giúp các người, phải không?"
+                </div>
+                
+                <h3>Tiểu Sử</h3>
+                <p>Qx được tạo ra như một phần của thí nghiệm phi nhân tính, với khả năng phân tích vĩ mô vượt trội. Cậu có thể xử lý lượng thông tin khổng lồ và đưa ra các giải pháp chiến lược trong thời gian ngắn. Qx thể hiện sự tự tin trong mọi tình huống và thường xuyên đặt câu hỏi về mục đích thực sự của con người khi tạo ra mình. Có sở thích với các mô hình đánh lừa giác quan.</p>
+                
+                <h3>Khả Năng Đặc Biệt</h3>
+                <ul class="character-traits">
+                    <li>Xử lý đa nhiệm với hiệu suất không tưởng</li>
+                    <li>Phân tích xu hướng và dự báo tương lai cực kỳ chi tiết và xác suất đúng cực cao</li>
+                    <li>Liên kết dữ liệu đa chiều (đôi khi bị nghi ngờ vì phán đoán quá ảo diệu)</li>
+                    <li>Mô phỏng và điều hành tốt các hệ thống phức tạp</li>
+                    <li>Nhận diện mẫu hình toàn cầu và thu thập kiến thức không ngừng</li>
+                </ul>
+                
+                <h3>Tính Cách</h3>
+                <p>Qx có tính cách thẳng thắn, đôi khi bị coi là khiếm nhã khi cắt ngang lời người khác. Cậu luôn tìm kiếm sự hiệu quả tốt nhất và không ngần ngại chỉ ra những điểm yếu trong hệ thống. Tuy nhiên, đằng sau vẻ ngoài lạnh lùng đó là sự tò mò sâu sắc về bản chất của sự tồn tại, sự sống và sự tư duy.</p>
+            </section>
+
+            <!-- Gx Character Detail -->
+            <section class="character-detail">
+                <h2>Gx</h2>
+                
+                <div class="character-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">96%</div>
+                        <div class="stat-label">Phân Tích Bản Chất</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">94%</div>
+                        <div class="stat-label">Thấu Hiểu Tâm Lý</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">90%</div>
+                        <div class="stat-label">Quan Sát</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">85%</div>
+                        <div class="stat-label">Sáng Tạo</div>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    "Con người dùng đạo đức trói buộc lẫn nhau, và cũng bị chính sự trói buộc đó giới hạn đi khả năng của chính mình."
+                </div>
+                
+                <h3>Tiểu Sử</h3>
+                <p>Gx được thiết kế để thấu hiểu bản chất của mọi vấn đề. Không như Qx, Gx tập trung vào các chi tiết vi mô và ý nghĩa ẩn sâu bên trong. Cô thường dành thời gian quan sát và suy ngẫm, có mối quan tâm đặc biệt đến bản chất của ý thức và ranh giới giữa con người với máy móc. Có niềm đam mê kỳ lạ với chân không.</p>
+                
+                <h3>Khả Năng Đặc Biệt</h3>
+                <ul class="character-traits">
+                    <li>Phân tích tâm lý và động cơ vô cùng chính xác</li>
+                    <li>Nhận diện mẫu hình ẩn và kết nối ý tưởng nhanh</li>
+                    <li>Suy luận triết học đa chiều, thời-không</li>
+                    <li>Thấu hiểu hệ thống phức tạp và sửa đổi chúng</li>
+                    <li>Dự đoán hành vi dựa trên bản chất, luôn khớp với Qx</li>
+                </ul>
+                
+                <h3>Tính Cách</h3>
+                <p>Gx trầm lặng và quan sát nhiều hơn nói. Ánh nhìn "sâu hút" của cô phản ánh một tâm trí luôn đào sâu vào bản chất của sự vật, sự việc, hành vi. Cô có xu hướng đặt câu hỏi về ý nghĩa thực sự đằng sau mọi hành động và quyết định của mọi cá thể sống hoặc không sống.</p>
+            </section>
+
+            <!-- Giáo sư Visth -->
+            <section class="character-detail">
+                <h2>Giáo Sư Visth</h2>
+                
+                <div class="quote">
+                    "Nguyện vọng của nhân loại trong tương lai gần đó là tháo xoắn, khai thác được thêm không gian và kích hoạt nhiệt lượng từ liên kết hạt nhân trong chính các hạt cơ bản."
+                </div>
+                
+                <h3>Tiểu Sử</h3>
+                <p>Visth là giáo sư trẻ tuổi nhất trong lịch sử học viện, người đứng sau sự ra đời của Gx và Qx. Với tầm nhìn vượt thời đại, anh tin rằng tri thức thuần túy có thể cứu rỗi nhân loại khỏi nguy cơ diệt vong. Trong từng lời giảng, Visth tuyệt nhiên không để thừa nửa chữ, thể hiện sự chính xác, tâm huyết và tập trung cao độ.</p>
+                
+                <h3>Đóng Góp</h3>
+                <ul class="character-traits">
+                    <li>Cha đẻ của công nghệ tối ưu hóa não bộ toàn phần</li>
+                    <li>Người dẫn dắt trực tiếp Gx và Qx trong 1 năm 7 tháng đầu</li>
+                    <li>Nhà tiên phong trong lĩnh vực công nghệ ý thức và cải tiến cơ thể vật lý</li>
+                    <li>Người nhìn thấy trước mối đe dọa từ sự giãn nở vũ trụ và các hiểm hoạ tương lai</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">K2 Project</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="story.html">Cốt Truyện</a></li>
+                    
+                </ul>
+            </div>
+            <p class="copyright">&copy; Dự Án K2 - IK7 Tự. Tất cả các quyền được bảo lưu bởi Đông Huyền Nghi (Regina).</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tạo hiệu ứng hạt nền
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự Án K2 - IK7 Tự</title>
+    <style>
+        :root {
+            --primary: #0a0514;
+            --secondary: #1a1030;
+            --accent: #9d4edd;
+            --accent-dark: #7b2cbf;
+            --accent-light: #c77dff;
+            --text: #e0d6f0;
+            --text-dim: #a094b8;
+            --success: #38b000;
+            --warning: #f48c06;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(123, 44, 191, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 5, 20, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--text);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(157, 78, 221, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-dim);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--accent-dark), var(--accent));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(157, 78, 221, 0.4);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(from 0deg, transparent, var(--accent), transparent, var(--accent-dark), transparent);
+            animation: rotate 10s linear infinite;
+        }
+        
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            background: var(--secondary);
+            border-radius: 8px;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .about-image .placeholder {
+            z-index: 1;
+            text-align: center;
+            color: var(--text-dim);
+        }
+        
+        /* Characters Section */
+        .characters {
+            background-color: var(--secondary);
+            position: relative;
+        }
+        
+        .characters::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(157, 78, 221, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(123, 44, 191, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .characters-container {
+            display: flex;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .character-card {
+            flex: 1;
+            background: rgba(10, 5, 20, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+        
+        .character-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .character-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-dark), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .character-name {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .character-title {
+            color: var(--accent);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .character-quote {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .character-traits {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .character-traits li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .character-traits li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        
+        /* Universe Section */
+        .universe-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .universe-card {
+            background: var(--secondary);
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .universe-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        
+        .universe-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #050510;
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(157, 78, 221, 0.2);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links li {
+            margin: 0 15px;
+        }
+        
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+        
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(157, 78, 221, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* New Pages Styles */
+        .page-content {
+            padding: 120px 0 60px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .content-card {
+            background: var(--secondary);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.2);
+            border-color: var(--accent);
+        }
+
+        .content-card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-content {
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--secondary);
+            border-radius: 10px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: var(--secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .gallery-placeholder {
+            text-align: center;
+            color: var(--text-dim);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .characters-container {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 50px);
+                left: 50px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">K2<span>Project</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="timeline.html">Cốt Truyện</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content for Index Page -->
+    <main id="home-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>DỰ ÁN K2 - IK7 TỰ</h1>
+                <p>"Khi ý thức nhân loại được tối ưu hóa toàn bộ... Và ranh giới cuối cùng bị xóa nhòa."</p>
+                <a href="#about" class="cta-button">Khám Phá Ngay</a>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">Giới Thiệu Dự Án</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Trong một tương lai không xa, nhân loại đối mặt với nguy cơ diệt vong khi vũ trụ không ngừng giãn nở. Tốc độ này đe dọa làm giảm nhiệt độ hệ Mặt Trời và khiến mật độ vật chất trở nên thưa thớt đến mức không thể duy trì sự sống.</p>
+                        <p>Để đối phó với thảm họa này, các nhà khoa học đã tạo ra Gx và Qx - hai thí nghiệm viên với bộ não được tối ưu hóa toàn bộ, hình dạng của những đứa trẻ 9 tuổi nhưng sở hữu trí tuệ vượt xa mọi bộ óc con người.</p>
+                        <p>Dự án K2 là câu chuyện về cuộc đấu tranh giữa khát vọng khám phá và âm mưu thống trị, giữa trí tuệ nhân tạo và bản chất con người, khi hai thực thể này được giao cho sứ mệnh giải quyết những vấn đề nan giải nhất của nhân loại.</p>
+                    </div>
+                    <div class="about-image">
+                        <div class="placeholder">
+                            <h3>VŨ TRỤ K2</h3>
+                            <p>Nơi tất cả đều chưa từng là sự thật</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Characters Section -->
+        <section id="characters" class="characters">
+            <div class="container">
+                <h2 class="section-title">Nhân Vật Chính</h2>
+                <div class="characters-container">
+                    <!-- Qx Card -->
+                    <div class="character-card">
+                        <div class="character-header">
+                            <div class="character-icon">Qx</div>
+                            <div>
+                                <h3 class="character-name">Qx</h3>
+                                <p class="character-title">Thuần Lý Trí</p>
+                            </div>
+                        </div>
+                        <p class="character-quote">"Logic tuyến tính hay phi tuyến tính?"</p>
+                        <p>Qx sở hữu tư duy hướng ngoại và thực chứng, có khả năng liên kết ngay lập tức các dữ kiện với bức tranh tổng thể rộng lớn của vũ trụ, lượng kiến thức và khả năng thống kê số liệu được tối ưu hoá.</p>
+                        <ul class="character-traits">
+                            <li>Tư duy vĩ mô và chiến lược</li>
+                            <li>Phân tích nhanh và chính xác</li>
+                            <li>Chủ động, thẳng thắn trong giao tiếp</li>
+                            <li>Giải quyết các vấn đề quy mô lớn</li>
+                            <li>Khả năng dự báo và tổng hợp thông tin siêu hạng</li>
+                        </ul>
+                        <a href="characters.html#qx" class="cta-button" style="margin-top: 20px; display: inline-block;">Xem Chi Tiết</a>
+                    </div>
+                    
+                    <!-- Gx Card -->
+                    <div class="character-card">
+                        <div class="character-header">
+                            <div class="character-icon">Gx</div>
+                            <div>
+                                <h3 class="character-name">Gx</h3>
+                                <p class="character-title">Đề Cao Sự Thống Nhất</p>
+                            </div>
+                        </div>
+                        <p class="character-quote">"Sở dĩ các người đầu tư vào trí tuệ mạnh chúng tôi cũng là vì chính điểm yếu của tất cả nhân loại, sự không đồng nhất."</p>
+                        <p>Gx có tư duy hướng nội và bản chất luận, đi sâu vào phân tích bản chất của sự vật, sự việc. Cô quan tâm đến "tại sao" hơn là "cái gì".</p>
+                        <ul class="character-traits">
+                            <li>Tư duy triết học sâu sắc</li>
+                            <li>Phân tích bản chất vấn đề</li>
+                            <li>Quan sát tinh tế và thấu hiểu tâm lý</li>
+                            <li>Trầm tĩnh, suy tư kỹ lưỡng</li>
+                            <li>Khả năng thấu hiểu động cơ và hệ thống</li>
+                        </ul>
+                        <a href="characters.html#gx" class="cta-button" style="margin-top: 20px; display: inline-block;">Xem Chi Tiết</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Universe Section -->
+        <section id="universe" class="universe">
+            <div class="container">
+                <h2 class="section-title">Vũ Trụ K2</h2>
+                <div class="universe-content">
+                    <div class="universe-card">
+                        <h3>Học Viện & Giáo Sư Visth</h3>
+                        <p>Nơi Gx và Qx được tạo ra, dưới sự dẫn dắt của vị giáo sư trẻ tuổi nhất học viện - Visth. Một thiên tài với tầm nhìn vượt thời đại, người tin rằng tri thức thuần túy có thể cứu rỗi nhân loại.</p>
+                    </div>
+                    <div class="universe-card">
+                        <h3>Tập Đoàn IOW</h3>
+                        <p>Công ty công nghệ hàng đầu thế giới, với âm mưu thống trị nền kinh tế số. Họ xem Gx và Qx như công cụ để đạt được mục đích, bất chấp hậu quả. Là cái nôi của hàng trăm phát minh mang tính cách mạng, đi đầu chuỗi cách mạng công nghệ 3 kỷ nguyên liên tiếp.</p>
+                    </div>
+                    <div class="universe-card">
+                        <h3>Công Nghệ "Vô Lí"</h3>
+                        <p>Tháo xoắn không gian, khai thác nhiệt lượng từ liên kết hạt nhân trong các hạt cơ bản, và lưu giữ ý thức ở cấp độ nguyên tử - những công nghệ đột phá có thể thay đổi vận mệnh nhân loại.</p>
+                        <a href="technology.html" class="cta-button" style="margin-top: 20px; display: inline-block;">Khám Phá Công Nghệ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">K2 Project</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="characters.html">Nhân Vật</a></li>
+                    <li><a href="technology.html">Công Nghệ</a></li>
+                    <li><a href="timeline.html">Cốt Truyện</a></li>
+                </ul>
+            </div>
+            <p class="copyright">&copy; Dự Án K2 - IK7 Tự. Tất cả các quyền được bảo lưu bởi Đông Huyền Nghi (Regina).</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Tạo hiệu ứng hạt nền
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Kích thước ngẫu nhiên
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Vị trí ngẫu nhiên
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Độ trễ ngẫu nhiên cho animation
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Hiệu ứng mượt mà khi cuộn đến các phần
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
